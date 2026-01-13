@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+/* 🐾 HUELLAS SUAVES FICDE */
+.huella {
+    position: fixed;
+    pointer-events: none;
+    font-size: 22px;
+    opacity: 0.85;
+    z-index: 9999;
+    color: var(--ficde-naranja);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
+    animation: huellaFade 2.8s ease-out forwards;
+}
+
+@keyframes huellaFade {
+    0% {
+        transform: scale(1) translateY(0);
+        opacity: 0.85;
+    }
+    100% {
+        transform: scale(0.75) translateY(24px);
+        opacity: 0;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Nutrición y Cuidados del Animal</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Conceptos clave de nutrición, etapas de vida, agua, condición corporal y obesidad.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Errores frecuentes, cambios de dieta, mala nutrición, enfermedad y rol del tutor.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Sobrepeso, diarrea, anorexia, intoxicación, deshidratación, piel y educación al tutor.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Registros, entrevista nutricional, planillas, ajustes en el hogar y seguimiento del plan.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: MÓDULO – NUTRICIÓN Y CUIDADOS DEL ANIMAL =====
+const modules = {
+
+  // ===================== SÍNTESIS =====================
+  sintesis: [
+    {
+      type: 'traffic',
+      badge: 'Conceptos',
+      title: 'Necesidades nutricionales básicas',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'La dieta debe adaptarse a especie, edad y estado fisiológico', color: 'green' },
+        { text: 'Todos los animales pueden comer el mismo tipo de alimento', color: 'red' },
+        { text: 'Los nutrientes se clasifican en proteínas, grasas, carbohidratos, vitaminas, minerales y agua', color: 'green' },
+        { text: 'Mientras el animal coma “algo”, no importa la calidad del alimento', color: 'red' }
+      ],
+      tutor: 'Pensá la nutrición como la base para que todos los sistemas del cuerpo funcionen correctamente.',
+      explanation: 'La alimentación equilibrada considera requerimientos específicos según especie y etapa de vida.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Etapas',
+      title: 'Etapas de la vida y dieta',
+      instruction: 'Selecciona enunciados correctos sobre etapas de la vida.',
+      items: [
+        { text: 'Cachorros y gatitos necesitan más energía y proteínas que adultos', correct: true },
+        { text: 'Animales geriátricos suelen requerir dietas ajustadas en calorías y con apoyo articular', correct: true },
+        { text: 'Hembras gestantes y lactantes tienen requerimientos aumentados', correct: true },
+        { text: 'Un solo tipo de alimento sirve igual para cachorros, adultos y geriátricos', correct: false }
+      ],
+      tutor: 'Cada etapa vital tiene demandas energéticas y nutricionales propias.',
+      explanation: 'La dieta se adapta a crecimiento, mantenimiento o desgaste asociado a la edad.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Agua',
+      title: 'Importancia del agua',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'El agua es un nutriente esencial para todas las funciones vitales', color: 'green' },
+        { text: 'No es necesario ofrecer agua si el alimento es húmedo', color: 'red' },
+        { text: 'La falta de agua puede causar deshidratación y trastornos renales', color: 'green' },
+        { text: 'Los animales deben tener acceso frecuente a agua limpia y fresca', color: 'green' }
+      ],
+      tutor: 'El agua suele ser el nutriente más olvidado, pero es el más crítico.',
+      explanation: 'La hidratación adecuada es clave para la regulación de temperatura y el funcionamiento orgánico.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Tipos de alimento',
+      title: 'Alimentos comerciales y caseros',
+      instruction: 'Selecciona afirmaciones correctas.',
+      items: [
+        { text: 'Los alimentos comerciales completos están formulados para cubrir requerimientos específicos', correct: true },
+        { text: 'Las dietas caseras deben diseñarse con supervisión profesional', correct: true },
+        { text: 'Restos de comida humana pueden desequilibrar la dieta y causar problemas', correct: true },
+        { text: 'Es seguro improvisar dietas caseras sin asesoría', correct: false }
+      ],
+      tutor: 'No se trata solo de “llenar la panza”, sino de equilibrar nutrientes.',
+      explanation: 'La elección del tipo de dieta influye en salud digestiva, piel, pelo y energía.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Alimentos de riesgo',
+      title: 'Alimentos peligrosos',
+      instruction: 'Marca en verde los alimentos que pueden ser peligrosos para perros o gatos.',
+      items: [
+        { text: 'Chocolate, cebolla y ajo', color: 'green' },
+        { text: 'Uvas y pasas de uva', color: 'green' },
+        { text: 'Huesos cocidos pequeños', color: 'green' },
+        { text: 'Arroz cocido simple en pequeñas cantidades', color: 'red' }
+      ],
+      tutor: 'Algunos alimentos “normales” para humanos son tóxicos para los animales.',
+      explanation: 'Ciertos ingredientes pueden provocar intoxicaciones, anemia o daño renal.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Condición corporal',
+      title: 'Evaluación de la condición corporal',
+      instruction: 'Selecciona aspectos que se valoran al evaluar condición corporal.',
+      items: [
+        { text: 'Visibilidad y palpación de costillas', correct: true },
+        { text: 'Cantidad de grasa en tórax, abdomen y base de la cola', correct: true },
+        { text: 'Definición de cintura y abdomen', correct: true },
+        { text: 'Nivel de actividad y tolerancia al ejercicio', correct: true }
+      ],
+      tutor: 'La condición corporal ayuda a ajustar raciones y detectar obesidad o caquexia.',
+      explanation: 'La valoración regular evita que sobrepeso o delgadez pasen desapercibidos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Obesidad',
+      title: 'Riesgos de la obesidad',
+      instruction: 'Marca en verde las consecuencias posibles de la obesidad.',
+      items: [
+        { text: 'Problemas articulares y de movilidad', color: 'green' },
+        { text: 'Mayor riesgo de diabetes y trastornos metabólicos', color: 'green' },
+        { text: 'Mejor resistencia al calor y esfuerzo físico', color: 'red' },
+        { text: 'Sobrecarga cardíaca y respiratoria', color: 'green' }
+      ],
+      tutor: 'El exceso de peso es una enfermedad, no solo un “detalle estético”.',
+      explanation: 'La obesidad se asocia a múltiples patologías crónicas y menor calidad de vida.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Cuidados diarios',
+      title: 'Cuidados básicos del animal sano',
+      instruction: 'Selecciona cuidados diarios generales.',
+      items: [
+        { text: 'Alimentación en horarios regulares', correct: true },
+        { text: 'Acceso a agua limpia y fresca', correct: true },
+        { text: 'Espacio para ejercicio y juego', correct: true },
+        { text: 'Higiene del entorno donde vive', correct: true }
+      ],
+      tutor: 'Nutrición, agua, ejercicio y entorno son la base del bienestar.',
+      explanation: 'Los cuidados diarios sostienen la salud física y mental del animal.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Higiene',
+      title: 'Higiene y entorno',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'La limpieza del lugar donde come y duerme previene enfermedades', color: 'green' },
+        { text: 'No hace falta limpiar comederos ni bebederos', color: 'red' },
+        { text: 'La acumulación de heces y orina afecta salud y comportamiento', color: 'green' },
+        { text: 'La ventilación adecuada disminuye malos olores y agentes nocivos', color: 'green' }
+      ],
+      tutor: 'Un entorno limpio reduce parásitos, infecciones y estrés.',
+      explanation: 'La higiene ambiental es parte inseparable de los cuidados del animal.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Rutina',
+      title: 'Rutinas saludables',
+      instruction: 'Selecciona rutinas que favorecen el bienestar general.',
+      items: [
+        { text: 'Paseos o juegos diarios adaptados a la edad', correct: true },
+        { text: 'Sesiones de cepillado según tipo de pelo', correct: true },
+        { text: 'Control regular de orejas, ojos y uñas', correct: true },
+        { text: 'Contacto afectivo y socialización adecuada', correct: true }
+      ],
+      tutor: 'Las rutinas construyen equilibrio físico y emocional.',
+      explanation: 'Una rutina estable disminuye ansiedad y conductas problemáticas.'
+    }
+  ],
+
+  // ===================== ANÁLISIS CRÍTICO =====================
+  analisis: [
+    {
+      type: 'text',
+      badge: 'Dieta',
+      title: 'Adaptar la dieta',
+      instruction: 'Explica por qué es importante adaptar la dieta a la especie, edad y estado de salud del animal.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('necesidad') || v.includes('requer') || v.includes('demanda')) &&
+          (v.includes('edad') || v.includes('cachorro') || v.includes('geriatr')) &&
+          (v.includes('salud') || v.includes('enfermed') || v.includes('condici'))
+        );
+      },
+      tutor: 'Mencioná diferencias entre animales sanos, enfermos o en etapas especiales como gestación.',
+      explanation: 'La nutrición personalizada mejora recuperación, crecimiento y calidad de vida.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Errores',
+      title: 'Errores comunes en alimentación',
+      instruction: 'Selecciona prácticas que representan errores frecuentes.',
+      items: [
+        { text: 'Ofrecer restos de comida humana de forma habitual', correct: true },
+        { text: 'No respetar cantidades recomendadas y “llenar el plato” siempre', correct: true },
+        { text: 'Cambiar bruscamente de alimento sin transición', correct: true },
+        { text: 'Controlar el peso y ajustar raciones cuando es necesario', correct: false }
+      ],
+      tutor: 'Pequeños errores mantenidos en el tiempo generan problemas crónicos.',
+      explanation: 'Muchas alteraciones digestivas y de peso se relacionan con hábitos alimentarios inadecuados.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Transición',
+      title: 'Cambio de alimento',
+      instruction: 'Marca en verde pautas correctas para cambiar de alimento.',
+      items: [
+        { text: 'Realizar una transición gradual mezclando ambos alimentos', color: 'green' },
+        { text: 'Cambiar de golpe de un día para otro', color: 'red' },
+        { text: 'Observar heces, apetito y conducta durante el cambio', color: 'green' },
+        { text: 'Suspender el cambio si aparecen vómitos intensos o diarrea grave', color: 'green' }
+      ],
+      tutor: 'Los cambios bruscos suelen provocar problemas digestivos innecesarios.',
+      explanation: 'Una transición progresiva permite adaptar flora intestinal y tolerancia.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Señales',
+      title: 'Señales de mala nutrición',
+      instruction: 'Selecciona signos compatibles con problemas nutricionales.',
+      items: [
+        { text: 'Pelo opaco, quebradizo o con caída excesiva', correct: true },
+        { text: 'Pérdida de peso sin causa aparente', correct: true },
+        { text: 'Letargo, menor actividad y debilidad', correct: true },
+        { text: 'Aumento marcado de sarro y halitosis ligada a alimentos inadecuados', correct: true }
+      ],
+      tutor: 'La piel, el pelo y la energía diaria son buenos “termómetros” nutricionales.',
+      explanation: 'La falta o exceso de nutrientes se refleja en múltiples sistemas.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Enfermedad',
+      title: 'Nutrición en animales enfermos',
+      instruction: 'Marca en verde ideas correctas.',
+      items: [
+        { text: 'Algunos cuadros requieren dietas terapéuticas específicas', color: 'green' },
+        { text: 'En enfermedades renales suele limitarse el fósforo y ajustarse proteínas', color: 'green' },
+        { text: 'Enfermedad oposita la necesidad de comer, por lo que no importa la dieta', color: 'red' },
+        { text: 'Es importante controlar cuánto y cómo come un animal enfermo', color: 'green' }
+      ],
+      tutor: 'La dieta puede ser parte del tratamiento tanto como los medicamentos.',
+      explanation: 'Las enfermedades crónicas suelen acompañarse de pautas dietéticas especiales.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Tutor',
+      title: 'Trabajo educativo con tutores',
+      instruction: 'Selecciona temas clave a explicar a los tutores.',
+      items: [
+        { text: 'Riesgos de dar alimentos caseros inadecuados', correct: true },
+        { text: 'Importancia de respetar raciones y horarios', correct: true },
+        { text: 'Necesidad de agua fresca disponible todo el día', correct: true },
+        { text: 'Control de peso y condición corporal de forma periódica', correct: true }
+      ],
+      tutor: 'Un tutor informado toma decisiones más responsables sobre la dieta.',
+      explanation: 'La educación nutricional reduce problemas prevenibles a largo plazo.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Cuidados generales',
+      title: 'Relación entre cuidados y salud',
+      instruction: 'Marca en verde afirmaciones correctas.',
+      items: [
+        { text: 'La nutrición adecuada favorece defensas y cicatrización', color: 'green' },
+        { text: 'El ejercicio regular ayuda a mantener peso saludable', color: 'green' },
+        { text: 'El entorno sucio no influye en la salud si la dieta es buena', color: 'red' },
+        { text: 'El estrés crónico puede afectar apetito y digestión', color: 'green' }
+      ],
+      tutor: 'La salud es resultado de varios factores que se combinan, no solo de la comida.',
+      explanation: 'Dieta, actividad, ambiente y emociones se influyen mutuamente.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Hidratación',
+      title: 'Evaluar hidratación',
+      instruction: 'Selecciona datos útiles para sospechar deshidratación.',
+      items: [
+        { text: 'Mucosas secas', correct: true },
+        { text: 'Pliegue cutáneo que tarda en volver a su lugar', correct: true },
+        { text: 'Ojos hundidos o aspecto apagado', correct: true },
+        { text: 'Disminución de la producción de orina', correct: true }
+      ],
+      tutor: 'La deshidratación puede avanzar rápido, sobre todo en cachorros y animales enfermos.',
+      explanation: 'Los signos físicos permiten estimar alteraciones en el balance hídrico.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Responsabilidad',
+      title: 'Responsabilidad en los cuidados',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'Nutrición y cuidados dependen en gran parte de las decisiones del tutor', color: 'green' },
+        { text: 'El animal “se regula solo” y no necesita supervisión', color: 'red' },
+        { text: 'El equipo veterinario debe orientar y acompañar a la familia', color: 'green' },
+        { text: 'Los planes de alimentación pueden requerir ajustes a lo largo del tiempo', color: 'green' }
+      ],
+      tutor: 'La alimentación es una responsabilidad compartida entre tutor y equipo profesional.',
+      explanation: 'Los planes de cuidado se revisan y ajustan según cambios en el animal.'
+    },
+    {
+      type: 'text',
+      badge: 'Reflexión',
+      title: 'Nutrición como parte del bienestar',
+      instruction: 'Describe brevemente cómo una buena nutrición influye en el bienestar general del animal.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('energia') || v.includes('actividad') || v.includes('juego')) &&
+          (v.includes('salud') || v.includes('enfermed') || v.includes('defensa')) &&
+          (v.includes('pelo') || v.includes('piel') || v.includes('peso'))
+        );
+      },
+      tutor: 'Relacioná dieta con energía, prevención de enfermedades y aspecto físico.',
+      explanation: 'La nutrición adecuada se refleja en vitalidad, aspecto y menor incidencia de patologías.'
+    }
+  ],
+
+  // ===================== ESCENARIOS =====================
+  escenarios: [
+    {
+      type: 'text',
+      badge: 'Sobrepeso',
+      title: 'Perro con sobrepeso',
+      instruction: 'Un perro de mediana edad llega con evidente sobrepeso. Describe qué aspectos tendrías en cuenta al hablar con el tutor sobre cambios de alimentación y rutina.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('racion') || v.includes('cantidad') || v.includes('calori')) &&
+          (v.includes('ejercic') || v.includes('paseo') || v.includes('actividad')) &&
+          (v.includes('peso') || v.includes('condicion corporal'))
+        );
+      },
+      tutor: 'Incluí ajuste de raciones, tipo de alimento, ejercicio y control de peso.',
+      explanation: 'El manejo del sobrepeso combina dieta, movimiento y seguimiento.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Diarrea',
+      title: 'Diarrea tras cambio de alimento',
+      instruction: 'Un cachorro presenta diarrea luego de un cambio brusco de alimento. Marca en verde las acciones adecuadas.',
+      items: [
+        { text: 'Informar al tutor sobre la importancia de cambios graduales', color: 'green' },
+        { text: 'Registrar frecuencia, aspecto y presencia de sangre o moco', color: 'green' },
+        { text: 'Ignorar el cuadro porque “es normal al cambiar alimento”', color: 'red' },
+        { text: 'Consultar al veterinario si la diarrea persiste o se acompaña de vómitos y decaimiento', color: 'green' }
+      ],
+      tutor: 'En cachorros, las diarreas no deben minimizarse.',
+      explanation: 'Los episodios digestivos pueden llevar a deshidratación y pérdida de peso rápidamente.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Anorexia',
+      title: 'Gato que deja de comer',
+      instruction: 'Un gato deja de comer de forma abrupta. Selecciona pasos lógicos.',
+      items: [
+        { text: 'Registrar cuánto tiempo lleva sin comer', correct: true },
+        { text: 'Ofrecer alimento en un lugar tranquilo y sin estrés', correct: true },
+        { text: 'Evitar forzar comida sin indicación', correct: true },
+        { text: 'Recomendar consulta rápida, sobre todo si pasan más de 24–48 horas', correct: true }
+      ],
+      tutor: 'En gatos, la falta de apetito sostenida puede ser muy peligrosa.',
+      explanation: 'La anorexia felina prolongada puede desencadenar lipidosis hepática u otras complicaciones.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Intoxicación',
+      title: 'Ingesta de alimento tóxico',
+      instruction: 'Un perro ingiere chocolate. Marca en verde las acciones correctas.',
+      items: [
+        { text: 'Preguntar tipo de chocolate, cantidad aproximada y peso del animal', color: 'green' },
+        { text: 'Indicar consulta veterinaria inmediata', color: 'green' },
+        { text: 'Restar importancia porque “es solo un poco de dulce”', color: 'red' },
+        { text: 'Evitar dar más comida o remedios caseros sin indicación', color: 'green' }
+      ],
+      tutor: 'Algunos chocolates tienen concentraciones altas de sustancias tóxicas.',
+      explanation: 'La toxicidad depende de la dosis, tipo de chocolate y tamaño del animal.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Deshidratación',
+      title: 'Animal deshidratado por vómitos',
+      instruction: 'Un perro ha vomitado varias veces y no quiere beber. Selecciona acciones apropiadas.',
+      items: [
+        { text: 'Evaluar signos básicos de deshidratación (mucosas, pliegue cutáneo)', correct: true },
+        { text: 'Registrar número de vómitos y características', correct: true },
+        { text: 'No ofrecer grandes volúmenes de agua de golpe', correct: true },
+        { text: 'Recomendar consulta urgente si persisten vómitos o hay apatía', correct: true }
+      ],
+      tutor: 'Los vómitos repetidos afectan el equilibrio de agua y electrolitos.',
+      explanation: 'La pérdida de líquidos puede comprometer la circulación y la función renal.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Cambio de dieta terapéutica',
+      title: 'Introducción de dieta especial',
+      instruction: 'Un perro con enfermedad renal inicia dieta específica. Marca en verde las acciones adecuadas.',
+      items: [
+        { text: 'Explicar al tutor la importancia de respetar solo ese alimento', color: 'green' },
+        { text: 'Permitir mezclar con restos de comida casera a gusto', color: 'red' },
+        { text: 'Sugerir transición gradual para mejorar aceptación', color: 'green' },
+        { text: 'Registrar apetito, cantidad ingerida y tolerancia digestiva', color: 'green' }
+      ],
+      tutor: 'La adhesión del tutor al plan dietético es clave en las dietas terapéuticas.',
+      explanation: 'Las dietas especiales pierden eficacia si se combinan con alimentos no indicados.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Cuidados externos',
+      title: 'Pelo y piel alterados',
+      instruction: 'Un perro presenta pelo opaco y picazón frecuente. Selecciona pasos sensatos.',
+      items: [
+        { text: 'Preguntar tipo de alimento y tiempo que lo consume', correct: true },
+        { text: 'Observar presencia de pulgas, garrapatas u otros parásitos', correct: true },
+        { text: 'Registrar si hay zonas sin pelo o lesiones en piel', correct: true },
+        { text: 'Plantear al veterinario la posibilidad de revisar dieta y parásitos', correct: true }
+      ],
+      tutor: 'Pelo y piel suelen mostrar problemas tanto externos como internos.',
+      explanation: 'Alteraciones dermatológicas pueden relacionarse con dieta, alergias o parásitos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Tutor',
+      title: 'Tutor que sobrealimenta',
+      instruction: 'El tutor dice que “siempre le da un poco más porque tiene hambre”. Marca en verde las respuestas adecuadas.',
+      items: [
+        { text: 'Explicar cómo calcular raciones según peso y condición corporal', color: 'green' },
+        { text: 'Normalizar la práctica porque “el amor es comida”', color: 'red' },
+        { text: 'Comentar riesgos de obesidad y enfermedades asociadas', color: 'green' },
+        { text: 'Proponer snacks saludables y controlados si el animal pide comida', color: 'green' }
+      ],
+      tutor: 'Educar sin juzgar ayuda a que el tutor acepte cambios.',
+      explanation: 'Las conductas de sobrealimentación suelen tener una base afectiva.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Plan',
+      title: 'Plan de mejora nutricional',
+      instruction: 'Un animal con dieta inadecuada necesita un plan de mejora. Selecciona elementos que incluirías.',
+      items: [
+        { text: 'Definir un tipo de alimento más adecuado', correct: true },
+        { text: 'Establecer raciones y horarios fijos', correct: true },
+        { text: 'Programar controles de peso periódicos', correct: true },
+        { text: 'Registrar cambios de apetito, heces y energía', correct: true }
+      ],
+      tutor: 'Un plan escrito facilita que el tutor recuerde y cumpla las indicaciones.',
+      explanation: 'Los cambios sostenidos requieren objetivos claros y seguimiento.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Prevención',
+      title: 'Nutrición y prevención',
+      instruction: 'Marca en verde ideas que relacionan nutrición con prevención.',
+      items: [
+        { text: 'Una buena dieta ayuda a prevenir ciertas enfermedades crónicas', color: 'green' },
+        { text: 'Los suplementos sin control siempre son beneficiosos', color: 'red' },
+        { text: 'Controlar peso y condición corporal permite intervenir antes', color: 'green' },
+        { text: 'Los planes preventivos incluyen alimentación, ejercicio y controles veterinarios', color: 'green' }
+      ],
+      tutor: 'La prevención empieza todos los días en el plato y en la rutina.',
+      explanation: 'Los hábitos nutricionales forman parte de la medicina preventiva en animales.'
+    }
+  ],
+
+  // ===================== PRÁCTICA =====================
+  practica: [
+    {
+      type: 'checklist',
+      badge: 'Registro',
+      title: 'Registro nutricional básico',
+      instruction: 'Selecciona datos prácticos que deberías registrar en la ficha de un paciente.',
+      items: [
+        { text: 'Tipo y marca de alimento que consume', correct: true },
+        { text: 'Cantidad diaria aproximada', correct: true },
+        { text: 'Número de comidas al día', correct: true },
+        { text: 'Golosinas o alimentos extra que recibe', correct: true }
+      ],
+      tutor: 'Conocer la dieta real ayuda a entender muchos síntomas.',
+      explanation: 'Los registros permiten correlacionar dieta con signos clínicos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Entrevista',
+      title: 'Entrevista nutricional al tutor',
+      instruction: 'Marca en verde buenas prácticas durante la entrevista.',
+      items: [
+        { text: 'Realizar preguntas abiertas sobre qué, cuánto y cuándo come', color: 'green' },
+        { text: 'Juzgar de inmediato las respuestas del tutor', color: 'red' },
+        { text: 'Pedir ejemplos concretos de comidas y snacks diarios', color: 'green' },
+        { text: 'Verificar si hay otros miembros de la familia que dan comida extra', color: 'green' }
+      ],
+      tutor: 'Una entrevista amable favorece respuestas sinceras y útiles.',
+      explanation: 'La recopilación de datos precisos depende del clima de confianza con el tutor.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Planilla',
+      title: 'Planilla de control de peso',
+      instruction: 'Selecciona elementos que incluirías en una planilla de control de peso.',
+      items: [
+        { text: 'Fecha de cada control', correct: true },
+        { text: 'Peso exacto y condición corporal', correct: true },
+        { text: 'Tipo de dieta y cambios realizados', correct: true },
+        { text: 'Observaciones sobre energía, apetito y heces', correct: true }
+      ],
+      tutor: 'Una buena planilla muestra la historia del proceso de cambio.',
+      explanation: 'El seguimiento gráfico o tabulado motiva al tutor y permite ajustar el plan.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Herramientas',
+      title: 'Herramientas prácticas',
+      instruction: 'Marca en verde herramientas útiles para el manejo nutricional.',
+      items: [
+        { text: 'Vasos medidores o balanza para raciones', color: 'green' },
+        { text: 'Tabla de condición corporal adaptada a especie', color: 'green' },
+        { text: 'Entrega de recomendaciones solo “de memoria”, sin material escrito', color: 'red' },
+        { text: 'Folletos o guías simples para tutores', color: 'green' }
+      ],
+      tutor: 'Las herramientas visuales y físicas facilitan la adherencia al plan.',
+      explanation: 'Medir y mostrar facilita el entendimiento del tutor sobre las raciones.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Rutina hogar',
+      title: 'Ajustes en el hogar',
+      instruction: 'Selecciona cambios prácticos que pueden hacerse en casa para mejorar la nutrición.',
+      items: [
+        { text: 'Definir un responsable principal de la alimentación', correct: true },
+        { text: 'Evitar ofrecer sobras de la mesa', correct: true },
+        { text: 'Usar juegos de búsqueda o comederos interactivos para comida', correct: true },
+        { text: 'Registrar en un calendario las cantidades y cambios', correct: true }
+      ],
+      tutor: 'Organizar la dinámica familiar es clave para sostener el plan.',
+      explanation: 'El entorno del hogar debe alinearse con los objetivos nutricionales.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Seguimiento',
+      title: 'Seguimiento del plan',
+      instruction: 'Marca en verde buenas prácticas de seguimiento.',
+      items: [
+        { text: 'Programar controles periódicos con el equipo veterinario', color: 'green' },
+        { text: 'Modificar el plan por cuenta propia sin consultar', color: 'red' },
+        { text: 'Anotar dudas y dificultades para plantearlas en la consulta', color: 'green' },
+        { text: 'Revisar si el animal se ve y se siente mejor con el cambio', color: 'green' }
+      ],
+      tutor: 'El seguimiento permite adaptar y mejorar el plan con el tiempo.',
+      explanation: 'Los planes nutricionales efectivos se ajustan según la respuesta del animal.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Prevención',
+      title: 'Prevención desde cachorro',
+      instruction: 'Selecciona medidas preventivas desde edades tempranas.',
+      items: [
+        { text: 'Elegir un alimento adecuado para cachorros', correct: true },
+        { text: 'Evitar premios excesivos desde el inicio', correct: true },
+        { text: 'Enseñar horarios de comida y no “picar” todo el día', correct: true },
+        { text: 'Controlar el peso y crecimiento con el veterinario', correct: true }
+      ],
+      tutor: 'Lo que se aprende de cachorro se mantiene de adulto.',
+      explanation: 'Instaurar buenos hábitos tempranos evita problemas futuros de peso y conducta alimentaria.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Integración',
+      title: 'Nutrición en el plan integral',
+      instruction: 'Marca en verde afirmaciones correctas.',
+      items: [
+        { text: 'La dieta debe revisarse en cada chequeo general', color: 'green' },
+        { text: 'Solo importa la nutrición cuando el animal está enfermo', color: 'red' },
+        { text: 'Los cambios de vida (edad, castración, actividad) exigen revisar raciones', color: 'green' },
+        { text: 'Nutrición, vacunas, desparasitaciones y controles forman parte del mismo plan de salud', color: 'green' }
+      ],
+      tutor: 'La nutrición es un eje permanente del cuidado, no un tema aislado.',
+      explanation: 'Los planes preventivos integran alimentación con otros cuidados médicos.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Autoevaluación',
+      title: 'Autoevaluación del asistente',
+      instruction: 'Selecciona preguntas para revisar tu propio desempeño en este tema.',
+      items: [
+        { text: '¿Pregunté y registré correctamente la dieta del paciente?', correct: true },
+        { text: '¿Detecté signos de problemas de nutrición o peso?', correct: true },
+        { text: '¿Expliqué al tutor de forma clara y respetuosa?', correct: true },
+        { text: '¿Trabajé en equipo con el veterinario para ajustar la dieta?', correct: true }
+      ],
+      tutor: 'La reflexión sobre tu práctica diaria te ayuda a acompañar mejor a cada caso.',
+      explanation: 'El rol del asistente incluye observar, registrar, educar y coordinar con el equipo.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Cierre',
+      title: 'Sentido del módulo',
+      instruction: 'Marca en verde ideas que resumen el objetivo del módulo.',
+      items: [
+        { text: 'Entender la importancia de la nutrición en la salud animal', color: 'green' },
+        { text: 'Dar recomendaciones al azar sin evaluar cada caso', color: 'red' },
+        { text: 'Colaborar en la prevención de obesidad y desnutrición', color: 'green' },
+        { text: 'Integrar nutrición y cuidados diarios al trabajo del asistente', color: 'green' }
+      ],
+      tutor: 'Llevá estos conceptos a la práctica cotidiana con cada animal que veas.',
+      explanation: 'El módulo busca que la nutrición se incorpore como parte central de los cuidados.'
+    }
+  ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+<script>
+/* 🐾 HUELLAS SOLO EN PANTALLA INICIAL */
+let lastHuella = 0;
+
+document.addEventListener("mousemove", (e) => {
+    // SOLO cuando está visible la pantalla de selección
+    const inicio = document.getElementById("selectionScreen");
+    if (!inicio || inicio.style.display === "none") return;
+
+    const now = Date.now();
+    if (now - lastHuella < 140) return; // velocidad suave
+    lastHuella = now;
+
+    const huella = document.createElement("span");
+    huella.className = "huella";
+    huella.textContent = "🐾";
+
+    huella.style.left = (e.clientX + 4) + "px";
+    huella.style.top = (e.clientY + 4) + "px";
+
+    document.body.appendChild(huella);
+
+    setTimeout(() => {
+        huella.remove();
+    }, 2800);
+});
+</script>
+</body>
+</html>
